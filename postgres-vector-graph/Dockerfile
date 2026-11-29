@@ -1,5 +1,5 @@
 # Apache AGE 1.8.0 supports PostgreSQL 18.
-FROM postgres:18 AS extensions
+FROM postgres:19 AS extensions
 
 # https://github.com/pgvector/pgvector/blob/v0.8.7/CHANGELOG.md
 ARG PGVECTOR_VERSION=0.8.7
@@ -37,7 +37,7 @@ RUN set -eux; \
     make -C age install DESTDIR=/opt/extensions; \
     rm -rf /tmp/age "/tmp/${archive}" "/tmp/${archive}.sha512"
 
-FROM postgres:18
+FROM postgres:19
 
 COPY --from=extensions /opt/extensions/ /
 
