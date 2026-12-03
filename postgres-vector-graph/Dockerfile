@@ -40,7 +40,7 @@ RUN set -eux; \
 # Build gosu with a Go release that has the fixes for CVE-2025-68121. The base image
 # ships gosu built with Go 1.24.6.
 # https://github.com/tianon/gosu/releases/tag/1.20
-FROM golang:1.26.11-trixie AS gosu
+FROM golang:1.27.3-trixie AS gosu
 
 ARG GOSU_VERSION=1.20
 
