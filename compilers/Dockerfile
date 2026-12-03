@@ -3,8 +3,8 @@
 FROM debian:stable-slim
 
 # Pin the DMD compiler version and its SHA-256 from https://downloads.dlang.org
-ARG DMD_VERSION=2.113.0
-ARG DMD_SHA256=cc381becf12894f3c8403f15d060f6ef172e60d65813a6b26dc32d9c4cfd908b
+ARG DMD_VERSION=2.114.0
+ARG DMD_SHA256=eff6c97f48422b5348e36f565a35fc0c0139b0f2073678b7ca748a227f1df678
 
 # Install the security updates of the base image. The official image can be days
 # behind the security repository of the distribution.

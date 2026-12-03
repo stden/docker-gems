@@ -15,8 +15,8 @@ RUN npm install --global --no-audit --no-fund npm@latest \
  && codegraph --version
 
 # The CodeGraph MCP server uses stdio only. mcpo publishes its tools as an OpenAPI
-# server, for example for Open WebUI. mcpo 0.0.20 fails with mcp 2 and with
-# FastAPI 0.145 or later, so its environment has these limits. See AGENTS.md.
+# server, for example for Open WebUI. mcpo 0.0.22 does not support mcp 2, so its
+# environment has this limit. See AGENTS.md.
 # Install the security updates of the base image before the tools. The official image
 # can be days behind the security repository of the distribution.
 RUN apt-get update \
@@ -24,7 +24,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends python3-venv \
  && rm -rf /var/lib/apt/lists/* \
  && python3 -m venv /opt/mcpo \
- && /opt/mcpo/bin/pip install --no-cache-dir mcpo "mcp<2" "fastapi<0.145" \
+ && /opt/mcpo/bin/pip install --no-cache-dir mcpo "mcp<2" \
  && ln -s /opt/mcpo/bin/mcpo /usr/local/bin/mcpo \
  && /opt/mcpo/bin/python -c 'import mcpo.main'
 

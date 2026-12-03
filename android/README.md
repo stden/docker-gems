@@ -10,7 +10,7 @@ You learn to use android in a Docker container.
 In CI or on your computer, this image builds Android apps and runs their JVM unit tests and
 lint. It contains:
 
-- Eclipse Temurin JDK 25. The current stable Android Gradle Plugin (AGP 9.4) works only
+- Eclipse Temurin JDK 25. The current stable Android Gradle Plugin (AGP 9.5) works only
   with JDK 17 or later.
 - The Android SDK command-line tools 22.0: `sdkmanager`, `avdmanager`, `apkanalyzer`, `lint`,
   `d8`, `r8`, `retrace`, `profgen`, `resourceshrinker`, `screenshot2`, and the `android`
@@ -19,9 +19,9 @@ lint. It contains:
   and checks them with the SHA-256 that the page lists.
 - The newest stable Platform-tools with `adb`.
 - Build-tools 37.0.0, the newest stable release. `aapt2`, `apksigner`, and `zipalign` are
-  on the `PATH`. The image also has Build-tools 36.0.0, because AGP 9.4 uses it by default.
+  on the `PATH`. The image also has Build-tools 36.0.0, because AGP 9.5 uses it by default.
 - The SDK platforms `android-34`, `android-35`, `android-36`, `android-37.0`, and `android-37.2`.
-- Gradle 9.9.1 for projects without a wrapper, checked with its SHA-256.
+- Gradle 9.9.3 for projects without a wrapper, checked with its SHA-256.
 - git, curl, and unzip.
 
 The image accepts the Android SDK licenses during its build. Read the
@@ -106,13 +106,13 @@ debug APK with the debug key, `CN=Android Debug`.
 
 ### Step 6: Add a wrapper to a project without one
 
-The `gradle` command is Gradle 9.9.1. Create the wrapper once, with the checksum of the
+The `gradle` command is Gradle 9.9.3. Create the wrapper once, with the checksum of the
 distribution:
 
 ```sh
 docker run --rm -v "$PWD":/workspace -v android-gradle:/root/.gradle \
-  stden/android:latest gradle --no-daemon wrapper --gradle-version 9.9.1 \
-  --gradle-distribution-sha256-sum d8a18a7a841dd5df825d35a685fad6f2d7f12ac0c280e57b67c27b4a520ba228
+  stden/android:latest gradle --no-daemon wrapper --gradle-version 9.9.3 \
+  --gradle-distribution-sha256-sum 4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
 ```
 
 Commit the files that the command writes.
@@ -251,7 +251,7 @@ android:
 ## Source and checks
 
 The smoke test writes a small app in Kotlin and Java for the SDK platform `android-37.2`.
-It uses the newest stable AGP (9.4.1) and Kotlin Gradle plugin (2.4.21). It runs `assembleDebug`, `testDebugUnitTest`, and `lintDebug` with
+It uses the newest stable AGP (9.5.3) and Kotlin Gradle plugin (2.5.0). It runs `assembleDebug`, `testDebugUnitTest`, and `lintDebug` with
 `--no-daemon`, and checks the plugin versions on the build classpath. Then it checks the
 package name and the launcher activity with `aapt2 dump badging`, the debug signature with
 `apksigner`, and the unit test result. It also checks that the build installed no SDK

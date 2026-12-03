@@ -5,8 +5,8 @@
 # because PRoot in GitLab CI waits for every child process.
 set -euo pipefail
 
-AGP_VERSION=9.4.1
-KOTLIN_VERSION=2.4.21
+AGP_VERSION=9.5.3
+KOTLIN_VERSION=2.5.0
 PACKAGE=org.example.smoke
 
 work=$(mktemp -d)

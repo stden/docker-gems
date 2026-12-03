@@ -102,9 +102,9 @@ This repository contains Docker images and examples for a QA course. Every agent
   - `postgres-vector-graph/Dockerfile`: the pgvector and Apache AGE releases. Change the versions in
     `postgres-vector-graph/README.md` together. Keep the PostgreSQL major compatible with the stable
     AGE release.
-  - `graphify/Dockerfile` and `codegraph/Dockerfile`: mcpo 0.0.20 fails with `mcp` 2 and with FastAPI
-    0.145 or later. Install it in its own environment `/opt/mcpo` with `mcp<2` and `fastapi<0.145`.
-    Change both files together. When a new mcpo release supports these versions, remove the limits.
+  - `graphify/Dockerfile` and `codegraph/Dockerfile`: mcpo 0.0.22 does not support `mcp` 2. Install
+    it in its own environment `/opt/mcpo` with `mcp<2`. Change both files together. When a new mcpo
+    release supports `mcp` 2, remove the limit.
   - `argocd/Dockerfile`: the newest stable Argo CD release. The upstream `latest` tag is a nightly
     build. Change the version in `argocd/kubernetes/kustomization.yaml` (the install manifest URL)
     together. The kind test fails when the two versions differ.
@@ -356,7 +356,7 @@ follow the section "Check images for known CVEs". Before you commit:
    | `java`           | `docker run --rm java:test bash -c 'java -version && mvn -version'` prints Java 25 and Maven 3 |
    | `java-eks`       | `mvn -B verify` (below), then run the container and get HTTP 200 from `/api/health`, `/api-docs` and `/swagger-ui/index.html` |
    | `java-run-swing` | `docker run --rm -v <dir with Hello.class>:/app java-run-swing:test xvfb-run -a java Hello` shows a `JFrame` and exits 0 |
-   | `java-ui-browser` | `docker run --rm java-ui-browser:test bash -c 'java --version && gradle --version && google-chrome --version && git --version && python3 --version'` prints Java 27, Gradle 9.9.1, Google Chrome, git and Python 3. `python3 -c 'import venv'` and `libatomic.so.1` must load |
+   | `java-ui-browser` | `docker run --rm java-ui-browser:test bash -c 'java --version && gradle --version && google-chrome --version && git --version && python3 --version'` prints Java 27, Gradle 9.9.3, Google Chrome, git and Python 3. `python3 -c 'import venv'` and `libatomic.so.1` must load |
    | `latex`          | `pdflatex` a small Russian document, then compile and link a Boost.Filesystem program          |
    | `my-python-app`  | `docker compose up --build --abort-on-container-exit --exit-code-from app` twice (new volume, then the same volume), then `docker compose down -v` |
    | `python`         | `docker run --rm python:test bash -c 'python --version && uv --version && pytest --version && behave --version && ruff --version && mypy --version'` prints Python, uv, pytest, Behave, Ruff and mypy |

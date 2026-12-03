@@ -7,7 +7,7 @@ namespace: argocd
 resources:
   - namespace.yaml
   # The upstream manifest. Change the version together with argocd/Dockerfile.
-  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.1/manifests/install.yaml
+  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.4/manifests/install.yaml
 images:
   - name: quay.io/argoproj/argocd
     newName: stden/argocd

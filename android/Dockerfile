@@ -12,16 +12,16 @@ ARG CMDLINE_TOOLS_SHA256=4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e
 ARG BUILD_TOOLS_VERSION=37.0.0
 ARG AGP_BUILD_TOOLS_VERSION=36.0.0
 # Gradle for projects without a wrapper. The checksum is from services.gradle.org.
-ARG GRADLE_VERSION=9.9.1
-ARG GRADLE_SHA256=d8a18a7a841dd5df825d35a685fad6f2d7f12ac0c280e57b67c27b4a520ba228
+ARG GRADLE_VERSION=9.9.3
+ARG GRADLE_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
 # The command-line tools 22.0 contain Bouncy Castle 1.79 with known vulnerabilities.
 # Replace it with the newest release for the lint, apkanalyzer, and resourceshrinker
 # launchers. The checksums are from Maven Central (<artifact>-<version>.jar.sha256).
 ARG BC_OLD_VERSION=1.79
-ARG BC_VERSION=1.86
-ARG BCPROV_SHA256=2af190b300cbb0b35e248ccf5f4a06b6072030aeb3da7a98ec73abe5b4cb371f
-ARG BCPKIX_SHA256=8d8b41a4b149bdae8d331f059a578870954d1e3ff29f8269a9eb3ee19a7e4ef7
-ARG BCUTIL_SHA256=1c268e15f785aafb1e4670d8d6e5f856f69475e96c162dadcd1ff9b350e9139f
+ARG BC_VERSION=1.87
+ARG BCPROV_SHA256=12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa
+ARG BCPKIX_SHA256=a44be2660d72ed88673372b8cc2d53a25a5aaf27122fb803ed93f07147536aa1
+ARG BCUTIL_SHA256=af46dd381553fdc466cd0c18f8bf2144c7dbcb7337eee3e16cab15e96613ddf0
 
 ENV ANDROID_HOME=/opt/android-sdk \
     ANDROID_SDK_ROOT=/opt/android-sdk \

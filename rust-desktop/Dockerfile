@@ -1,7 +1,7 @@
 # Build and test Rust applications that use GTK and X11.
 FROM rust:1.100.0
 
-ARG BINSTALL_VERSION=1.27.0
+ARG BINSTALL_VERSION=1.29.0
 
 # Install the security updates of the base image before the tools. The official image
 # can be days behind the security repository of the distribution.
@@ -19,8 +19,8 @@ RUN apt-get update \
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN set -eu; \
     case "$(uname -m)" in \
-        x86_64) binstall_sha=b2e4b70fcddc5bd6fd90c5cf8dc17b4cf0ea54a3db16c65ee0307f42c9bd3187 ;; \
-        aarch64) binstall_sha=84f2afefd325e52c92702a1f2a396902301ccdafd7614270cbbf46b9cff3accf ;; \
+        x86_64) binstall_sha=c8e8f2b51819b8b58603d38419898a610b9e571182a3344afe5e728004c62609 ;; \
+        aarch64) binstall_sha=0c68315ba8b896fdcade22d1b570466a5c0f042bf16f7ca7f45a1cec6b47157f ;; \
         *) echo "Unsupported CPU architecture." >&2; exit 1 ;; \
     esac; \
     curl -fsSL --retry 3 \

@@ -8,7 +8,7 @@ You learn to use argocd in a Docker container.
 ## Overview
 
 This image is the official [Argo CD](https://argo-cd.readthedocs.io/) image
-`quay.io/argoproj/argocd` at the newest stable release, v3.6.1. The build does not change
+`quay.io/argoproj/argocd` at the newest stable release, v3.6.4. The build does not change
 it. Each build runs the smoke test and publishes the tested image. The upstream `latest`
 tag is a nightly build, so this image follows the stable releases instead.
 
