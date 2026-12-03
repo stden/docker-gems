@@ -17,9 +17,9 @@ echo "=== lint-presentation: $FILE ==="
 while IFS= read -r line; do
     lineno=$(echo "$line" | cut -d: -f1)
     text=$(echo "$line"  | cut -d: -f2-)
-    if echo "$text" | grep -q '"<->"'; then
-        if echo "$text" | grep -q 'label-side: center'; then
-            if ! echo "$text" | grep -q 'bend:'; then
+    if grep -q '"<->"' <<< "$text"; then
+        if grep -q 'label-side: center' <<< "$text"; then
+            if ! grep -q 'bend:' <<< "$text"; then
                 fail "$lineno" '<-> with label-side: center and no bend — label will overlap nodes. Add bend: 25deg / bend: -25deg pair.'
             fi
         fi
@@ -31,9 +31,9 @@ done < <(grep -n '<->' "$FILE")
 while IFS= read -r line; do
     lineno=$(echo "$line" | cut -d: -f1)
     text=$(echo "$line"  | cut -d: -f2-)
-    if echo "$text" | grep -qE '"r"|"l"|"->"|"<-"'; then
-        if echo "$text" | grep -q 'label-side: center'; then
-            if ! echo "$text" | grep -q 'bend:'; then
+    if grep -qE '"r"|"l"|"->"|"<-"' <<< "$text"; then
+        if grep -q 'label-side: center' <<< "$text"; then
+            if ! grep -q 'bend:' <<< "$text"; then
                 warn "$lineno" 'Horizontal edge with label-side: center — label may overlap node. Use label-side: left or right.'
             fi
         fi
@@ -46,7 +46,7 @@ done < <(grep -n 'edge(' "$FILE")
 while IFS= read -r line; do
     lineno=$(echo "$line" | cut -d: -f1)
     text=$(echo "$line"  | cut -d: -f2-)
-    if echo "$text" | grep -qE 'spacing: \([0-9]+em'; then
+    if grep -qE 'spacing: \([0-9]+em' <<< "$text"; then
         x=$(echo "$text" | grep -oE 'spacing: \([0-9]+' | grep -oE '[0-9]+$')
         if [ -n "$x" ] && [ "$x" -lt 4 ]; then
             warn "$lineno" "spacing x=${x}em is very tight — check that node widths leave room for edge labels."
