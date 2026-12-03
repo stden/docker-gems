@@ -11,13 +11,12 @@ Use this image for document builds, report conversion, and PDF checks. It
 contains:
 
 - Typst for document layout and PDF generation.
-- LibreOffice for headless document conversion.
+- LibreOffice Writer from Debian for headless document conversion.
 - Poppler tools, for example `pdfinfo`, `pdftotext`, and `pdftoppm`.
 - DejaVu and Liberation fonts.
 - Python and uv for document scripts.
 
-The working directory is `/workspace`. The default command starts Bash. The
-LibreOffice package runs only on `linux/amd64`.
+The working directory is `/workspace`. The default command starts Bash.
 
 ## Tags
 

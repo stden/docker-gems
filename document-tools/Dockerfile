@@ -13,8 +13,8 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 RUN apt-get update \
  && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends \
-      ca-certificates curl fontconfig fonts-dejavu fonts-liberation poppler-utils \
-      libxinerama1 libdbus-1-3 libcups2t64 libx11-xcb1 \
+      ca-certificates curl fontconfig fonts-dejavu fonts-liberation \
+      libreoffice-writer-nogui poppler-utils \
  && rm -rf /var/lib/apt/lists/*
 
 # Verify the stable Typst archive with the digest in its official release metadata.
@@ -30,27 +30,6 @@ RUN case "$(dpkg --print-architecture)" in \
  && tar -xJf /tmp/typst.tar.xz -C /usr/local/bin --strip-components=1 \
       "typst-${arch}-unknown-linux-musl/typst" \
  && rm /tmp/typst.tar.xz
-
-# Use the vendor's current stable suite for Writer and headless conversion.
-# Retry each download. A transient TLS or network error from the vendor must not stop the build.
-# The SHA-256 check still verifies the archive.
-RUN test "$(dpkg --print-architecture)" = amd64 \
- && version=$(curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 https://download.documentfoundation.org/libreoffice/stable/ \
-      | sed -n 's/.*href="\([0-9][0-9.]*\)\/".*/\1/p' | sort -V | tail -n 1) \
- && test -n "$version" \
- && archive="LibreOffice_${version}_Linux_x86-64_deb.tar.gz" \
- && url="https://download.documentfoundation.org/libreoffice/stable/$version/deb/x86_64/$archive" \
- && mkdir /tmp/libreoffice \
- && cd /tmp/libreoffice \
- && curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 "$url" -o "$archive" \
- && curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 "$url.sha256" -o checksum \
- && sha256sum --check checksum \
- && tar -xzf "$archive" \
- && apt-get update \
- && apt-get install -y --no-install-recommends /tmp/libreoffice/LibreOffice_*/DEBS/*.deb \
- && ln -s "/opt/libreoffice${version%.*}/program/soffice" /usr/local/bin/libreoffice \
- && ln -s /usr/local/bin/libreoffice /usr/local/bin/soffice \
- && rm -rf /tmp/libreoffice /var/lib/apt/lists/*
 
 # Verify the tools at build time. A missing tool stops the build before publication.
 RUN typst --version && soffice --version
