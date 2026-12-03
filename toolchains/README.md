@@ -10,14 +10,14 @@ You learn to run the code of several languages in one Docker container, without 
 
 This image runs the programs of several languages on a computer or in a CI job. It contains:
 
-- GCC 13 (`g++`) for C++.
-- OpenJDK 21 (`javac`, `java`) for Java.
-- Node.js 18 for JavaScript.
-- Python 3.12 (`python3`). The image has no `pip`.
-- Perl 5.38, PHP 8.3 CLI, Ruby 3.2, and Go 1.22.
-- `git` 2.43, which reads the history of a repository.
+- GCC 15 (`g++`) for C++.
+- OpenJDK 25 (`javac`, `java`) for Java.
+- Node.js 22 for JavaScript.
+- Python 3.14 (`python3`). The image has no `pip`.
+- Perl 5.40, PHP 8.5 CLI, Ruby 3.3, and Go 1.26.
+- Git 2.53, which reads the history of a repository.
 
-The base image is `ubuntu:24.04`, the same release as the `ubuntu-latest` runner of GitHub Actions.
+The base image is `ubuntu:26.04`.
 The image has the security updates of the base image at build time. The working directory is
 `/workspace`. The default command starts Bash.
 
@@ -25,7 +25,7 @@ The image has the security updates of the base image at build time. The working 
 
 | Tag | Meaning | Platform |
 |-----|---------|----------|
-| `latest` | Newest build of Ubuntu 24.04 with the toolchains | `linux/amd64` |
+| `latest` | Latest successful build from `main` | `linux/amd64` |
 
 ## Run the image
 

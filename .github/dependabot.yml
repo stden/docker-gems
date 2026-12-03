@@ -22,11 +22,44 @@ updates:
         patterns: ["*"]
         update-types: [minor, patch]
 
-  # Cover every top-level Dockerfile. Review floating tags under the AGENTS.md version policy.
+  # Review floating tags under the AGENTS.md version policy.
   # Review coordinated JDK, Argo CD, and PostgreSQL upgrades with their tests and manifests.
-  # java-17 is intentionally pinned to Java 17 — ignore all base-image updates for that directory.
   - package-ecosystem: docker
-    directories: ["/*"]
+    directories:
+      - /allure
+      - /android
+      - /argocd
+      - /code-quality
+      - /codegraph
+      - /compilers
+      - /cpp
+      - /cpp-ci
+      - /cpp-cuda
+      - /cpp-vulkan
+      - /crossplane
+      - /document-tools
+      - /graphify
+      - /java-run-swing
+      - /java-ui-browser
+      - /kafka
+      - /latex
+      - /mailpit
+      - /minio
+      - /my-python-app
+      - /node-ci
+      - /ocr
+      - /open-webui
+      - /php
+      - /python
+      - /python-media
+      - /rabbitmq
+      - /rust
+      - /rust-ci
+      - /rust-desktop
+      - /rust-node
+      - /toolchains
+      - /web-qa
+      - /wiremock
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
@@ -35,12 +68,34 @@ updates:
         patterns: ["*"]
         update-types: [minor, patch]
 
-  # java-17 must stay on Java 17 — suppress all Dependabot PRs for this directory.
+  # Keep java-17 on Java 17.
   - package-ecosystem: docker
     directory: /java-17
     schedule:
       interval: weekly
     open-pull-requests-limit: 0
+
+  # Update the JDK major with the other Java LTS settings in AGENTS.md.
+  - package-ecosystem: docker
+    directories: [/java, /java-eks]
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # The Maven tag specifies both the Maven major and the JDK major.
+      - dependency-name: maven
+      - dependency-name: amazoncorretto
+        update-types: ["version-update:semver-major"]
+
+  # Change the PostgreSQL major only when the stable Apache AGE release supports it.
+  - package-ecosystem: docker
+    directory: /postgres-vector-graph
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /

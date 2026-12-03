@@ -27,6 +27,7 @@ This repository contains Docker images and examples for a QA course. Every agent
 
 - Each top-level directory with a `Dockerfile` defines one image. GitHub Actions publishes it
   to Docker Hub as `stden/<directory>:latest` after its smoke test passes.
+- When you add an image, add its directory to the Docker update list in `.github/dependabot.yml`.
 - `README.md` contains the Docker tutorial, the image catalogue, and a reusable Claude Code prompt.
 - `java-eks/` is a Spring Boot application with its own `README.md`, Maven Wrapper and
   Kubernetes manifests.
@@ -108,12 +109,16 @@ This repository contains Docker images and examples for a QA course. Every agent
   - `argocd/Dockerfile`: the newest stable Argo CD release. The upstream `latest` tag is a nightly
     build. Change the version in `argocd/kubernetes/kustomization.yaml` (the install manifest URL)
     together. The kind test fails when the two versions differ.
+  - `kafka/Dockerfile`: the newest stable Apache Kafka release. The upstream `latest` tag is behind
+    the release tags.
+  - `kafka/Dockerfile` and `wiremock/Dockerfile`: replace the Temurin JRE until the upstream
+    images contain the fix for CVE-2026-114938. Use the same distribution and Java major.
   - `android/Dockerfile`: the Android command-line tools 22.0 with their SHA-256, the Build-tools
     37.0.0 and 36.0.0, and the SDK platforms `android-34` to `android-37.2`. Build-tools 36.0.0 is
     the default of the newest stable Android Gradle Plugin. Change the versions in
     `android/README.md`, the `android` row in `README.md`, and `android/smoke-test.sh` together.
-    In command-line tools 23.0, `sdkmanager` downloads an unchecked binary at its first start and
-    fails offline. Check each new release.
+    In command-line tools 23.0 and 24.0, `sdkmanager` downloads an unchecked binary at its first
+    start and fails offline. Check each new release.
   - `php/Dockerfile`: the fingerprint of the PHPUnit signing key. The build checks the PHAR signature
     with it. Change it only when PHPUnit announces a new key.
   - `open-webui/Dockerfile`: keep TorchAudio compatible with the upstream Torch CPU runtime.
@@ -267,6 +272,9 @@ Add a row only when an image or the build host contains the product.
 | CVE-2026-111943 | `python` images | The same trust-store flaw. | Python 3.13.17, 3.14.9, or 3.15.1. `certifi` 2026.10.19. `uv` 0.13.5. `pip` 26.2.2. Or a later release. |
 | CVE-2026-111943 | `java`, `java-eks`, `java-ui-browser`, `android` | The JDK store can stay old after the OS update. | The JDK build that <https://openjdk.org/emudhra> names. |
 | CVE-2026-111943 | `argocd` | The upstream image has its own trust store. | `v3.5.6` is on the patched list. Keep `v3.5.6` or a later stable release. |
+| CVE-2026-96760 | `authlib` in the `open-webui` image | Signature verification can be bypassed. | `authlib` 1.9.0 or later. The `open-webui` Dockerfile installs it. |
+| CVE-2025-68121 | Go standard library in `gosu` in the `postgres-vector-graph` image | `crypto/tls` can accept a certificate that fails validation. | `gosu` built with Go 1.26.11 or later. The `postgres-vector-graph` Dockerfile builds it. |
+| CVE-2026-114938 | Temurin JVM in Java images and the local toolchain | A flaw in the Base64 intrinsic can affect Java code. | Temurin `17.0.21.1+2`, `25.0.5.1+2`, or `27.0.1.1+4`, or a later release on that line. |
 | CVE-2026-105445 | Docker Hub, not the image | A token can move to another user and can push an image under that name. | The service fix is live since 2026-09-30. Revoke each unknown token. |
 | CVE-2026-41567 | Docker Engine | A bad image can run code as the daemon when you copy a compressed archive into the container. | Engine 29.5.1 or later. GHSA-x86f-5xw2-fm2r. |
 | CVE-2026-42306 | Docker Engine | `docker cp` can redirect a copy onto a host path. | Engine 29.5.1 or later. |

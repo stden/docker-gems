@@ -10,13 +10,13 @@ You learn to build a C or C++ project in a Docker container, with a compiler cac
 
 This image builds C and C++ projects on a computer or in a CI job. It contains:
 
-- GCC 14 (`gcc-14`, `g++-14`) and the default `build-essential` tools. The default `cc` is GCC 13.
+- GCC 14 (`gcc-14`, `g++-14`) and the default `build-essential` tools. The default `cc` is GCC 15.
 - [CMake](https://cmake.org/) and [Ninja](https://ninja-build.org/) for the build.
 - [ccache](https://ccache.dev/) to reuse compiled objects between builds.
 - [mold](https://github.com/rui314/mold), a fast linker.
 - `pkg-config`, the OpenSSL headers (`libssl-dev`), `jq`, `git`, and `python3-venv`.
 
-The base image is `ubuntu:24.04`, the same release as the `ubuntu-24.04` runner of GitHub Actions.
+The base image is `ubuntu:26.04`.
 The image does not contain GPU SDKs such as CUDA, ROCm, or SYCL. The working directory is
 `/workspace`. The default command starts Bash.
 

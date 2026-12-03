@@ -47,9 +47,9 @@ RUN set -eux; \
     mv "/opt/gradle-${GRADLE_VERSION}" "${GRADLE_HOME}"; \
     rm gradle.zip
 
-# Do not install the package "cmdline-tools;latest" over this archive. In version 23.0,
-# sdkmanager calls the new Android CLI, which downloads itself when it first starts.
-# sdkmanager checks each SDK package against the checksum in the Google repository.
+# Do not install "cmdline-tools;latest" over this archive. In versions 23.0 and 24.0,
+# sdkmanager downloads the Android CLI at its first start and fails offline.
+# Version 22.0 checks each SDK package against the checksum in the Google repository.
 RUN set -eux; \
     cd /tmp; \
     curl -fsSLo cmdline-tools.zip \

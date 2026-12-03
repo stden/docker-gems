@@ -141,6 +141,7 @@ jobs:
           TRIVY_DISABLE_TELEMETRY: 'true'
           TRIVY_SKIP_VERSION_CHECK: 'true'
         with:
+          version: 'v0.77.0'
           scan-type: image
           image-ref: ${{ matrix.image }}:latest
           scanners: vuln

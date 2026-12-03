@@ -7,12 +7,11 @@ FROM ghcr.io/open-webui/open-webui:latest
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 # Upgrade the Python libraries that have known vulnerabilities in the upstream image.
-# unstructured limits filelock to a release below 4.0.0, so filelock stays.
-# The smoke test starts the server after the upgrade.
+# Upgrade datasets with fsspec. MSAL 1.39.0 limits cryptography to releases below 51.
 RUN pip install --no-cache-dir --root-user-action=ignore --upgrade \
-      'cryptography>=50' 'setuptools>=78.1.1' \
+      'cryptography>=50,<51' 'setuptools>=78.1.1' datasets \
       'transformers>=5.10' 'unstructured>=0.24' 'sentence-transformers>=5.6' \
-      'pyarrow>=23.0.1' 'fsspec>=2026.6.0' 'black>=26.10.1' 'PyJWT>=2.14.0'
+      'pyarrow>=23.0.1' 'fsspec>=2026.6.0' 'black>=26.10.1' 'PyJWT>=2.14.0' 'authlib>=1.9.0'
 
 # Match the TorchAudio CPU wheel to the upstream Torch runtime.
 # TorchAudio 2.11 uses the stable ABI of Torch 2.11 and later.
@@ -24,5 +23,5 @@ print("torchaudio~=2.11.0" if torch_release >= (2, 11) else f"torchaudio=={torch
       --index-url https://download.pytorch.org/whl/cpu "$torchaudio_spec" \
  && python -c 'import torch, torchaudio; print(torch.__version__, torchaudio.__version__)'
 
-# Verify Python at build time.
-RUN python --version
+# Verify Python and its package requirements at build time.
+RUN python --version && python -m pip check

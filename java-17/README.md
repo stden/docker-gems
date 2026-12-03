@@ -1,6 +1,6 @@
 # stden/java-17
 
-Build and test Java 17 projects with Maven 3.9 and common CI utilities.
+Build and test Java 17 projects with Maven 3 and common CI utilities.
 ## What you learn
 
 You learn to use java-17 in a Docker container.
@@ -8,7 +8,7 @@ You learn to use java-17 in a Docker container.
 ## Contents
 
 - Eclipse Temurin JDK 17 LTS
-- Maven 3.9
+- Maven 3
 - Bash, curl, git, jq
 - fontconfig and DejaVu fonts for PDF generation
 - openssh-client and sshpass for SSH deployments

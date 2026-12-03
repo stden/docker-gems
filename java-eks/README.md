@@ -41,7 +41,7 @@ The working directory is `/app`. The image starts its application JAR with `JAVA
 
 - A REST API to create, read, update, and delete products
 - API documentation with Swagger/OpenAPI 3.1
-- Spring Boot 4.1 on Java 25 (LTS)
+- Spring Boot 4.2 on Java 25 (LTS)
 - A Docker container based on Amazon Corretto 25
 - An `/api/health` endpoint to check the application
 - Test coverage above 95% with JaCoCo

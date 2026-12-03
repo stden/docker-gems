@@ -1,6 +1,4 @@
-# A compiler and interpreter set for CI jobs and local tests. The image has the toolchains
-# of the Ubuntu 24.04 packages, so a job starts without installing them.
-# Ubuntu 24.04 is the same release as the runs-on image ubuntu-latest of GitHub Actions.
+# Use the Ubuntu 26.04 compilers and interpreters for CI jobs and local tests.
 FROM ubuntu:26.04
 
 # Install the security updates of the base image, then the toolchains of the job.

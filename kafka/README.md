@@ -7,7 +7,7 @@ You learn to use kafka in a Docker container.
 
 ## Contents
 
-- Apache Kafka 3 in KRaft mode (no ZooKeeper)
+- Apache Kafka 4 in KRaft mode (no ZooKeeper)
 - Kafka shell scripts at `/opt/kafka/bin/`
 - Client listener on port 9092
 

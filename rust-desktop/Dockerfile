@@ -1,5 +1,5 @@
 # Build and test Rust applications that use GTK and X11.
-FROM rust:1.100.0
+FROM rust:latest
 
 ARG BINSTALL_VERSION=1.29.0
 

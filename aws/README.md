@@ -91,7 +91,7 @@ nodes only.
   Use short-term credentials, for example IAM Identity Center with `aws configure sso`.
   Check the identity with `aws sts get-caller-identity`.
 - [eksctl](https://github.com/eksctl-io/eksctl/releases) 0.231 or later.
-  The official eksctl container image is older than the newest release, so install the binary.
+  Install the newest stable binary, 0.232.0. The official container image has an older release.
 - [kubectl](https://kubernetes.io/docs/tasks/tools/) with the minor version of the
   cluster, or one minor version newer or older. The cluster of this guide uses 1.37.
 - Docker with buildx. Docker Desktop and Docker Engine include buildx.

@@ -1,5 +1,5 @@
 # Apache AGE 1.8.0 supports PostgreSQL 18.
-FROM postgres:19 AS extensions
+FROM postgres:18 AS extensions
 
 # https://github.com/pgvector/pgvector/blob/v0.8.7/CHANGELOG.md
 ARG PGVECTOR_VERSION=0.8.7
@@ -37,11 +37,23 @@ RUN set -eux; \
     make -C age install DESTDIR=/opt/extensions; \
     rm -rf /tmp/age "/tmp/${archive}" "/tmp/${archive}.sha512"
 
-FROM postgres:19
+# Build gosu with a Go release that has the fixes for CVE-2025-68121. The base image
+# ships gosu built with Go 1.24.6.
+# https://github.com/tianon/gosu/releases/tag/1.20
+FROM golang:1.26.11-trixie AS gosu
+
+ARG GOSU_VERSION=1.20
+
+RUN git clone --depth 1 --branch "${GOSU_VERSION}" https://github.com/tianon/gosu.git /src/gosu \
+    && cd /src/gosu \
+    && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/gosu .
+
+FROM postgres:18
 
 COPY --from=extensions /opt/extensions/ /
+COPY --from=gosu /out/gosu /usr/local/bin/gosu
 
-# Verify the extensions are in place. A missing file stops the build before publication.
-RUN psql --version
+# Verify gosu runs and the extensions are in place. A missing file stops the build before publication.
+RUN psql --version && gosu nobody true
 
 # Keep the official entrypoint, data volume, user switch, and command.
