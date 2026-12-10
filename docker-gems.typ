@@ -4,8 +4,7 @@
 
 #import "@preview/touying:0.8.0": *
 #import themes.metropolis: *
-#import "@preview/fletcher:0.5.8" as fletcher: diagram, node, edge
-#import fletcher.shapes: pill
+#import "@preview/fletcher:0.6.0" as fletcher: diagram, node, edge
 
 // ── Colour palette ────────────────────────────────────────────────────────────
 #let docker-blue  = rgb("#0db7ed")
@@ -61,7 +60,7 @@
       edge("d", "->", label: [ship code], label-side: right),
       node((0,1), [🖥️ Server\ Python 3.11], fill: rgb("#fee2e2"), shape: rect, width: 8em),
       edge("d", "->"),
-      node((0,2), [💥 Error!], fill: rgb("#fecaca"), shape: pill, width: 8em),
+      node((0,2), [💥 Error!], fill: rgb("#fecaca"), shape: "pill", width: 8em),
     )
   ]
 ][
@@ -74,7 +73,7 @@
       edge("d", "->", label: [`pull`], label-side: right),
       node((0,2), [🖥️ Server], fill: ok-green.lighten(70%), shape: rect, width: 8em),
       edge("d", "->"),
-      node((0,3), [✅ Works!], fill: ok-green.lighten(60%), shape: pill, width: 8em),
+      node((0,3), [✅ Works!], fill: ok-green.lighten(60%), shape: "pill", width: 8em),
     )
   ]
 ][
@@ -149,11 +148,11 @@
   *State machine*
   #align(center)[
     #diagram(node-stroke: 1.5pt, spacing: (2em, 3.5em),
-      node((0,0), [🆕\ *Created*],  fill: layer-colors.at(1), shape: pill, width: 5em),
-      node((1,0), [▶️\ *Running*],  fill: ok-green.lighten(60%), shape: pill, width: 5em),
-      node((2,0), [⏹️\ *Stopped*],  fill: rgb("#fde68a"), shape: pill, width: 5em),
-      node((3,0), [🗑️\ *Removed*],  fill: rgb("#fecaca"), shape: pill, width: 5em),
-      node((1,1), [⏸️\ *Paused*],   fill: warn-yellow.lighten(60%), shape: pill, width: 5em),
+      node((0,0), [🆕\ *Created*],  fill: layer-colors.at(1), shape: "pill", width: 5em),
+      node((1,0), [▶️\ *Running*],  fill: ok-green.lighten(60%), shape: "pill", width: 5em),
+      node((2,0), [⏹️\ *Stopped*],  fill: rgb("#fde68a"), shape: "pill", width: 5em),
+      node((3,0), [🗑️\ *Removed*],  fill: rgb("#fecaca"), shape: "pill", width: 5em),
+      node((1,1), [⏸️\ *Paused*],   fill: warn-yellow.lighten(60%), shape: "pill", width: 5em),
 
       edge((0,0),(1,0), "->", label: [`start`], label-side: center),
       edge((1,0),(2,0), "->", bend:  25deg, label: [`stop`],    label-side: center),
