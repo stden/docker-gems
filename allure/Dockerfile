@@ -13,7 +13,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # Verify the SHA-512 checksum to confirm the archive is not corrupted or substituted.
 WORKDIR /tmp
 RUN set -eux; \
-    base=https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline; \
+    base=https://maven-central.storage-download.googleapis.com/maven2/io/qameta/allure/allure-commandline; \
     version=$(curl -fsSL --retry 5 --retry-delay 10 "$base/maven-metadata.xml" \
       | sed -n 's:.*<version>\(2\.[0-9]*\.[0-9]*\)</version>.*:\1:p' | sort -V | tail -n 1); \
     archive="allure-commandline-$version.tgz"; \
