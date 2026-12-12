@@ -1,0 +1,107 @@
+# Check application dependencies, base images, and GitHub Actions for updates.
+version: 2
+
+updates:
+  - package-ecosystem: pip
+    directory: /my-python-app
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 5
+    groups:
+      python-dependencies:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: maven
+    directory: /java-eks
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 5
+    groups:
+      java-dependencies:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  # Review floating tags under the AGENTS.md version policy.
+  # Review coordinated JDK, Argo CD, and PostgreSQL upgrades with their tests and manifests.
+  - package-ecosystem: docker
+    directories:
+      - /allure
+      - /android
+      - /argocd
+      - /code-quality
+      - /codegraph
+      - /compilers
+      - /cpp
+      - /cpp-ci
+      - /cpp-cuda
+      - /cpp-vulkan
+      - /crossplane
+      - /document-tools
+      - /graphify
+      - /java-run-swing
+      - /java-ui-browser
+      - /kafka
+      - /latex
+      - /mailpit
+      - /minio
+      - /my-python-app
+      - /node-ci
+      - /ocr
+      - /open-webui
+      - /php
+      - /python
+      - /python-media
+      - /rabbitmq
+      - /rust
+      - /rust-ci
+      - /rust-desktop
+      - /rust-node
+      - /toolchains
+      - /web-qa
+      - /wiremock
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      base-images:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  # Keep java-17 on Java 17.
+  - package-ecosystem: docker
+    directory: /java-17
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+
+  # Update the JDK major with the other Java LTS settings in AGENTS.md.
+  - package-ecosystem: docker
+    directories: [/java, /java-eks]
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # The Maven tag specifies both the Maven major and the JDK major.
+      - dependency-name: maven
+      - dependency-name: amazoncorretto
+        update-types: ["version-update:semver-major"]
+
+  # Change the PostgreSQL major only when the stable Apache AGE release supports it.
+  - package-ecosystem: docker
+    directory: /postgres-vector-graph
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns: ["*"]
