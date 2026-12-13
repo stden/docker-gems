@@ -12,8 +12,8 @@ ARG CMDLINE_TOOLS_SHA256=4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e
 ARG BUILD_TOOLS_VERSION=37.0.0
 ARG AGP_BUILD_TOOLS_VERSION=36.0.0
 # Gradle for projects without a wrapper. The checksum is from services.gradle.org.
-ARG GRADLE_VERSION=9.9.3
-ARG GRADLE_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
+ARG GRADLE_VERSION=9.9.4
+ARG GRADLE_SHA256=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
 # The command-line tools 22.0 contain Bouncy Castle 1.79 with known vulnerabilities.
 # Replace it with the newest release for the lint, apkanalyzer, and resourceshrinker
 # launchers. The checksums are from Maven Central (<artifact>-<version>.jar.sha256).

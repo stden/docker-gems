@@ -1,7 +1,7 @@
 # Build and test Rust projects with current stable tools.
 FROM rust:latest
 
-ARG BINSTALL_VERSION=1.29.0
+ARG BINSTALL_VERSION=1.30.0
 
 # Install the security updates of the base image before the tools. The official image
 # can be days behind the security repository of the distribution.
@@ -17,8 +17,8 @@ RUN apt-get update \
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN set -eu; \
     case "$(uname -m)" in \
-        x86_64) binstall_sha=c8e8f2b51819b8b58603d38419898a610b9e571182a3344afe5e728004c62609 ;; \
-        aarch64) binstall_sha=0c68315ba8b896fdcade22d1b570466a5c0f042bf16f7ca7f45a1cec6b47157f ;; \
+        x86_64) binstall_sha=228d7123924318c2c1d86dbdac773660d8234e2c3de72f3f364de470b1f79467 ;; \
+        aarch64) binstall_sha=a6ecf6ba095275c13bf859566a541e820c699346250c57ea8d17b222050aaef7 ;; \
         *) echo "Unsupported CPU architecture." >&2; exit 1 ;; \
     esac; \
     curl -fsSL --retry 3 \

@@ -21,7 +21,7 @@ lint. It contains:
 - Build-tools 37.0.0, the newest stable release. `aapt2`, `apksigner`, and `zipalign` are
   on the `PATH`. The image also has Build-tools 36.0.0, because AGP 9.5 uses it by default.
 - The SDK platforms `android-34`, `android-35`, `android-36`, `android-37.0`, and `android-37.2`.
-- Gradle 9.9.3 for projects without a wrapper, checked with its SHA-256.
+- Gradle 9.9.4 for projects without a wrapper, checked with its SHA-256.
 - git, curl, and unzip.
 
 The image accepts the Android SDK licenses during its build. Read the
@@ -106,13 +106,13 @@ debug APK with the debug key, `CN=Android Debug`.
 
 ### Step 6: Add a wrapper to a project without one
 
-The `gradle` command is Gradle 9.9.3. Create the wrapper once, with the checksum of the
+The `gradle` command is Gradle 9.9.4. Create the wrapper once, with the checksum of the
 distribution:
 
 ```sh
 docker run --rm -v "$PWD":/workspace -v android-gradle:/root/.gradle \
-  stden/android:latest gradle --no-daemon wrapper --gradle-version 9.9.3 \
-  --gradle-distribution-sha256-sum 4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
+  stden/android:latest gradle --no-daemon wrapper --gradle-version 9.9.4 \
+  --gradle-distribution-sha256-sum b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
 ```
 
 Commit the files that the command writes.
