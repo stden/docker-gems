@@ -1,8 +1,8 @@
 # Apache AGE 1.8.0 supports PostgreSQL 18.
 FROM postgres:18 AS extensions
 
-# https://github.com/pgvector/pgvector/blob/v0.8.7/CHANGELOG.md
-ARG PGVECTOR_VERSION=0.8.7
+# https://github.com/pgvector/pgvector/blob/v1.0.0/CHANGELOG.md
+ARG PGVECTOR_VERSION=1.0.0
 # https://downloads.apache.org/age/PG18/1.8.0/
 ARG AGE_VERSION=1.8.0
 

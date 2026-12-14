@@ -8,7 +8,7 @@ You learn to use postgres-vector-graph in a Docker container.
 ## Contents
 
 - PostgreSQL 18 with the official image entrypoint
-- pgvector 0.8.7 for vector search
+- pgvector 1.0.0 for vector search
 - Apache AGE 1.8.0 for graph queries with Cypher
 - PostgreSQL extensions such as `pg_trgm`, `btree_gin`, and `uuid-ossp`
 

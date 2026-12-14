@@ -7,9 +7,10 @@ FROM ghcr.io/open-webui/open-webui:latest
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 # Upgrade the Python libraries that have known vulnerabilities in the upstream image.
-# Upgrade datasets with fsspec. MSAL 1.39.0 limits cryptography to releases below 51.
+# Upgrade datasets with fsspec. Upgrade MSAL with cryptography. MSAL 1.39.0 in the upstream
+# image limits cryptography to releases below 51. MSAL 1.40.0 allows releases below 54.
 RUN pip install --no-cache-dir --root-user-action=ignore --upgrade \
-      'cryptography>=50,<51' 'setuptools>=78.1.1' datasets \
+      'cryptography>=50' 'msal>=1.40' 'setuptools>=78.1.1' datasets \
       'transformers>=5.10' 'unstructured>=0.24' 'sentence-transformers>=5.6' \
       'pyarrow>=23.0.1' 'fsspec>=2026.6.0' 'black>=26.10.1' 'PyJWT>=2.14.0' 'authlib>=1.9.0'
 
