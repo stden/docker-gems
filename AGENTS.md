@@ -601,6 +601,15 @@ the manifests are in "Kubernetes manifests" above.
   the images. It publishes only from `main` and shares the concurrency group of the image workflow.
 - Keep `contents: read` permissions. Give `security-events: write` only to the image job and its caller.
   Pull requests must not log in to Docker Hub or push images.
+- The build step gives `github.token` to `ci/build-image.sh`. The script gives the full
+  `Authorization` header to the build as the optional BuildKit secret `github_auth_header`.
+  The `code-quality` image sends this header with its GitHub API requests. Without a token, the
+  GitHub API refuses the requests of one address after 60 requests in one hour, and the runners
+  share addresses. A build without the secret also works. Do not give the token as a build
+  argument, because the image history keeps build arguments.
+- Download Maven Central files from the Google mirror
+  `maven-central.storage-download.googleapis.com`. `repo1.maven.org` can refuse the runners with
+  HTTP 429 or HTTP 404. Check each file with its SHA-256.
 - `.github/workflows/aws-ecr.yml` copies images to Amazon ECR. It runs only by hand from
   `main`. Only its job has `id-token: write`, for GitHub OIDC. It must have the repository
   variables `AWS_ROLE_ARN` and `AWS_REGION`. Do not store an AWS access key in GitHub.

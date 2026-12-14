@@ -12,12 +12,19 @@ RUN apt-get update \
 
 # Fetch each tool from its GitHub release. Verify the SHA-256 from the release metadata
 # so the build fails if the downloaded file does not match the expected checksum.
+# The GitHub API refuses anonymous requests after 60 requests in one hour from one
+# address, and GitHub runners share addresses. If the build gets the optional
+# github_auth_header secret, the API requests send it. The secret contains the full
+# header, so set -x does not show the token. The secret is not in the image.
 # Usage: fetch TOOL REPOSITORY ASSET_REGEX.
 WORKDIR /tmp/download
-RUN set -eux; \
+RUN --mount=type=secret,id=github_auth_header,required=false \
+    set -eux; \
     mkdir /out; \
+    auth=(); \
+    if [ -s /run/secrets/github_auth_header ]; then auth=(-H @/run/secrets/github_auth_header); fi; \
     fetch() { \
-      curl -fsSL "https://api.github.com/repos/$2/releases/latest" -o "$1.json"; \
+      curl -fsSL "${auth[@]}" "https://api.github.com/repos/$2/releases/latest" -o "$1.json"; \
       url=$(jq -er --arg re "$3" '.assets[] | select(.name | test($re)) | .browser_download_url' "$1.json"); \
       digest=$(jq -er --arg re "$3" '.assets[] | select(.name | test($re)) | .digest | ltrimstr("sha256:")' "$1.json"); \
       curl -fsSL "$url" -o "$1.download"; \

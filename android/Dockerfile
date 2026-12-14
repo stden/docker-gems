@@ -69,11 +69,13 @@ RUN set -eux; \
 # Replace the Bouncy Castle jars of the command-line tools. The lint, apkanalyzer, and
 # resourceshrinker launchers read their class path from the manifest of
 # lib/<launcher>-classpath.jar, which names the path of each jar.
+# Download the jars from the Google mirror of Maven Central. repo1.maven.org can refuse
+# the shared GitHub runners with HTTP 429 or HTTP 404.
 RUN set -eux; \
     lib="${ANDROID_HOME}/cmdline-tools/latest/lib"; \
     for artifact in bcprov bcpkix bcutil; do \
       curl -fsSL --retry 5 --retry-delay 10 -o "/tmp/${artifact}.jar" \
-        "https://repo1.maven.org/maven2/org/bouncycastle/${artifact}-jdk18on/${BC_VERSION}/${artifact}-jdk18on-${BC_VERSION}.jar"; \
+        "https://maven-central.storage-download.googleapis.com/maven2/org/bouncycastle/${artifact}-jdk18on/${BC_VERSION}/${artifact}-jdk18on-${BC_VERSION}.jar"; \
     done; \
     printf '%s  /tmp/bcprov.jar\n%s  /tmp/bcpkix.jar\n%s  /tmp/bcutil.jar\n' \
       "${BCPROV_SHA256}" "${BCPKIX_SHA256}" "${BCUTIL_SHA256}" | sha256sum --check; \

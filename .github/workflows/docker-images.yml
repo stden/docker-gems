@@ -127,6 +127,10 @@ jobs:
 
       - name: 🔨 Build ${{ matrix.image }}:latest with --pull --no-cache
         id: build
+        # The build gets this token as a BuildKit secret. The token is not in the image.
+        # It lets the code-quality image call the GitHub API above the anonymous limit.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: bash ci/build-image.sh
 
       - name: 🛡️ Scan the built image for fixable HIGH and CRITICAL CVEs
