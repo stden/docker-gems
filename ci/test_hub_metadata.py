@@ -100,6 +100,29 @@ class HubMetadataTests(unittest.TestCase):
                 hub.request("GET", "/example")
         self.assertEqual(opened.call_count, 3)
 
+    def test_anonymous_refusal_is_retried(self):
+        # Docker Hub can refuse an anonymous request from a shared runner address.
+        failure = HTTPError(hub.API_URL + "/v2/categories/", 403, "Forbidden", {}, None)
+        with (
+            patch.object(
+                hub, "urlopen", side_effect=[failure, io.BytesIO(b"[]")]
+            ) as opened,
+            patch.object(hub.time, "sleep"),
+        ):
+            self.assertEqual(hub.request("GET", "/v2/categories/"), [])
+        self.assertEqual(opened.call_count, 2)
+
+    def test_anonymous_refusal_does_not_blame_the_token(self):
+        failure = HTTPError(hub.API_URL + "/v2/categories/", 403, "Forbidden", {}, None)
+        with (
+            patch.object(hub, "urlopen", side_effect=failure) as opened,
+            patch.object(hub.time, "sleep"),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "HTTP 403") as caught:
+                hub.request("GET", "/v2/categories/")
+        self.assertEqual(opened.call_count, 3)
+        self.assertNotIn("DOCKER_HUB_TOKEN", str(caught.exception))
+
     def test_api_reason_redacts_credentials(self):
         body = json.dumps(
             {"message": "Denied bearer-value and pat-value.\nCheck access."}

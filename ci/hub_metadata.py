@@ -48,9 +48,15 @@ def request(method, path, payload=None, token=None):
                 reason = rejection_reason(error, token)
                 if reason:
                     message += f" {reason}"
-            if error.code in (401, 403):
+            # Without credentials, a refusal is not a token problem. Docker Hub can refuse
+            # an anonymous request from a shared runner address for a short time.
+            anonymous = not token and path != "/v2/auth/token"
+            if error.code in (401, 403) and not anonymous:
                 message += " Check DOCKER_HUB_TOKEN and repository access."
-            if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
+            retry = error.code in (429, 500, 502, 503, 504) or (
+                anonymous and error.code == 403
+            )
+            if not retry or attempt == 2:
                 raise RuntimeError(message) from None
             retry_after = error.headers.get("Retry-After", "")
             if retry_after.isdigit():
