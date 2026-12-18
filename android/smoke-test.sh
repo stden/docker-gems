@@ -8,6 +8,8 @@ set -euo pipefail
 AGP_VERSION=9.5.3
 KOTLIN_VERSION=2.5.0
 PACKAGE=org.example.smoke
+# Shared CI runners can get HTTP 429 from Maven Central. Use the same mirror as the image.
+CENTRAL_MIRROR=https://maven-central.storage-download.googleapis.com/maven2/
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -38,18 +40,17 @@ sdk_packages() {
 
 sdk_before=$(sdk_packages)
 
-cat > settings.gradle.kts <<'KTS'
+cat > settings.gradle.kts <<KTS
 pluginManagement {
     repositories {
         google()
-        mavenCentral()
-        gradlePluginPortal()
+        maven("$CENTRAL_MIRROR")
     }
 }
 dependencyResolutionManagement {
     repositories {
         google()
-        mavenCentral()
+        maven("$CENTRAL_MIRROR")
     }
 }
 rootProject.name = "smoke"
@@ -59,7 +60,10 @@ cat > build.gradle.kts <<KTS
 // AGP 9 compiles Kotlin itself. A newer Kotlin Gradle plugin on the classpath
 // replaces the version that AGP brings.
 buildscript {
-    repositories { mavenCentral() }
+    repositories {
+        google()
+        maven("$CENTRAL_MIRROR")
+    }
     dependencies { classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$KOTLIN_VERSION") }
 }
 
