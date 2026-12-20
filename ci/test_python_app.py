@@ -3,14 +3,13 @@
 import importlib.util
 import io
 import math
-from pathlib import Path
 import runpy
 import sys
-from contextlib import redirect_stdout
-from types import ModuleType, SimpleNamespace
 import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from types import ModuleType, SimpleNamespace
 from unittest.mock import Mock, patch
-
 
 APP_PATH = Path(__file__).resolve().parents[1] / "my-python-app" / "my-test.py"
 

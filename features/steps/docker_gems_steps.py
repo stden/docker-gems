@@ -1,7 +1,13 @@
 from __future__ import annotations
 
 import json
+import os as _os
+import re as _re
+import shutil as _shutil
+import subprocess as _subprocess
+import tempfile as _tempfile
 from pathlib import Path
+
 from behave import given, then, when
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -118,8 +124,6 @@ def step_then_no_insecure_apt(context):
 # AC-6 through AC-10 — manually written structure checks
 # ---------------------------------------------------------------------------
 
-import re as _re
-
 _SECRET_ENV_RE = _re.compile(
     r"^\s*(?:ENV|ARG)\s+\S*(?:TOKEN|PASSWORD|SECRET|PRIVATE_KEY|API_KEY)\S*\s*="
     r"\s*(?!\s*$)(?!\$)",
@@ -218,11 +222,6 @@ def step_then_same_gradle_version(context):
 # ---------------------------------------------------------------------------
 # AC-11 through AC-22 — additional structure and toolchain checks
 # ---------------------------------------------------------------------------
-
-import shutil as _shutil
-import subprocess as _subprocess
-import tempfile as _tempfile
-import os as _os
 
 # Images that keep their own CMD or WORKDIR and are not checked for AC-11/AC-12.
 SERVICE_IMAGES = {
@@ -359,8 +358,8 @@ def step_then_cmd_bash(context):
         if name in SERVICE_IMAGES:
             continue
         lines = [
-            l.rstrip() for l in content.splitlines()
-            if l.strip() and not l.strip().startswith("#")
+            line.rstrip() for line in content.splitlines()
+            if line.strip() and not line.strip().startswith("#")
         ]
         last = lines[-1].strip() if lines else ""
         assert last == 'CMD ["bash"]', (
@@ -408,8 +407,8 @@ def step_then_version_check_run(context):
         if not INSTALL_RE.search(content):
             continue
         run_lines = [
-            l.strip() for l in content.splitlines()
-            if l.strip().startswith("RUN ")
+            line.strip() for line in content.splitlines()
+            if line.strip().startswith("RUN ")
         ]
         if not run_lines:
             continue
@@ -429,7 +428,7 @@ def step_then_pip_no_cache(context):
                 # uv pip install uses --no-cache, not --no-cache-dir.
                 if _re.search(r"\buv\s+pip\b", line):
                     continue
-                assert False, (
+                raise AssertionError(
                     f"{name}/Dockerfile line {lineno}: pip install missing --no-cache-dir"
                 )
 
@@ -495,23 +494,20 @@ def step_then_lint_exits_0(context):
 
 @then('".gitignore" contains entries for "*.pdf" and ".worktrees/".')
 def step_then_gitignore_entries(context):
-    lines = {l.strip() for l in context.gitignore_content.splitlines()}
+    lines = {line.strip() for line in context.gitignore_content.splitlines()}
     assert "*.pdf" in lines, '.gitignore has no "*.pdf" entry'
     assert ".worktrees/" in lines, '.gitignore has no ".worktrees/" entry'
-
 
 
 # ---------------------------------------------------------------------------
 # AC-23 through AC-27 — presentation and CI workflow checks
 # ---------------------------------------------------------------------------
 
-import re as _re_local
-
 
 @when("slide headings are counted")
 def step_when_slide_headings_counted(context):
     source = (REPO_ROOT / "docker-gems.typ").read_text(encoding="utf-8")
-    context.slide_count = len(_re_local.findall(r"^== ", source, _re_local.MULTILINE))
+    context.slide_count = len(_re.findall(r"^== ", source, _re.MULTILINE))
 
 
 @then("the presentation has at least 6 slides.")
@@ -704,7 +700,7 @@ def step_then_no_http_downloads(context):
             if stripped.startswith("#"):
                 continue
             if HTTP_DL_RE.search(line):
-                assert False, (
+                raise AssertionError(
                     f"{name}/Dockerfile line {lineno}: download uses plain HTTP: {stripped!r}"
                 )
 
@@ -791,7 +787,7 @@ def step_then_apk_no_cache(context):
             if stripped.startswith("#"):
                 continue
             if APK_RE.search(line) and "--no-cache" not in line:
-                assert False, (
+                raise AssertionError(
                     f"{name}/Dockerfile line {lineno}: apk add missing --no-cache: {stripped!r}"
                 )
 
@@ -821,7 +817,7 @@ def step_then_no_secret_arg(context):
         for m in _SECRET_ARG_NAME_RE.finditer(content):
             arg_name = m.group(1)
             if _SECRET_SUFFIX_RE.search(arg_name):
-                assert False, (
+                raise AssertionError(
                     f"{name}/Dockerfile has ARG with a secret-like name: {arg_name!r}. "
                     f"Use RUN --mount=type=secret instead."
                 )
@@ -843,12 +839,10 @@ def step_then_fail_fast_false(context):
 # AC-38 — git committer email
 # ---------------------------------------------------------------------------
 
-import subprocess as _sp
-
 
 @given("the git configuration for the repository")
 def step_given_git_config(context):
-    result = _sp.run(
+    result = _subprocess.run(
         ["git", "config", "user.email"],
         cwd=str(REPO_ROOT),
         capture_output=True,

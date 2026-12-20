@@ -40,25 +40,23 @@ RUN test "$(dpkg --print-architecture)" = amd64 \
  && rm -rf /var/lib/apt/lists/*
 
 RUN set -eux; \
-    cd /tmp; \
-    curl -fsSLo gradle.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"; \
-    echo "${GRADLE_SHA256}  gradle.zip" | sha256sum --check; \
-    unzip -q gradle.zip -d /opt; \
+    curl -fsSLo /tmp/gradle.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"; \
+    echo "${GRADLE_SHA256}  /tmp/gradle.zip" | sha256sum --check; \
+    unzip -q /tmp/gradle.zip -d /opt; \
     mv "/opt/gradle-${GRADLE_VERSION}" "${GRADLE_HOME}"; \
-    rm gradle.zip
+    rm /tmp/gradle.zip
 
 # Do not install "cmdline-tools;latest" over this archive. In versions 23.0 and 24.0,
 # sdkmanager downloads the Android CLI at its first start and fails offline.
 # Version 22.0 checks each SDK package against the checksum in the Google repository.
 RUN set -eux; \
-    cd /tmp; \
-    curl -fsSLo cmdline-tools.zip \
+    curl -fsSLo /tmp/cmdline-tools.zip \
       "https://dl.google.com/android/repository/commandlinetools-linux-${CMDLINE_TOOLS_BUILD}_latest.zip"; \
-    echo "${CMDLINE_TOOLS_SHA256}  cmdline-tools.zip" | sha256sum --check; \
+    echo "${CMDLINE_TOOLS_SHA256}  /tmp/cmdline-tools.zip" | sha256sum --check; \
     mkdir -p "${ANDROID_HOME}/cmdline-tools"; \
-    unzip -q cmdline-tools.zip -d "${ANDROID_HOME}/cmdline-tools"; \
+    unzip -q /tmp/cmdline-tools.zip -d "${ANDROID_HOME}/cmdline-tools"; \
     mv "${ANDROID_HOME}/cmdline-tools/cmdline-tools" "${ANDROID_HOME}/cmdline-tools/latest"; \
-    rm cmdline-tools.zip; \
+    rm /tmp/cmdline-tools.zip; \
     (yes || true) | sdkmanager --licenses > /dev/null; \
     sdkmanager --install platform-tools \
       "build-tools;${BUILD_TOOLS_VERSION}" "build-tools;${AGP_BUILD_TOOLS_VERSION}" \

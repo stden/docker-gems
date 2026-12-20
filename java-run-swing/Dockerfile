@@ -4,6 +4,7 @@ FROM alpine:latest
 RUN apk add --no-cache openjdk25 xvfb-run font-dejavu tini
 
 # Verify the tools at build time. A missing tool stops the build before publication.
+# hadolint ignore=DL3059
 RUN java -version
 
 WORKDIR /app
