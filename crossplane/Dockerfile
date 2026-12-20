@@ -8,10 +8,11 @@ RUN apt-get update \
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
+WORKDIR /tmp
+
 # Download the newest stable release of each tool and check its SHA-256.
 RUN set -eux; \
     mkdir /out; \
-    cd /tmp; \
     base=https://cli.crossplane.io/stable/current/bin/linux_amd64; \
     curl -fsSLO "$base/crossplane"; \
     curl -fsSLO "$base/crossplane.sha256"; \

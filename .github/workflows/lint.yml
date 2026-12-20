@@ -1,0 +1,90 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: 📥 Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+
+      - name: 🐍 Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 📦 Install Python linters and yamllint
+        run: python -m pip install --no-cache-dir ruff mypy yamllint
+
+      - name: 🐍 Run Ruff and Mypy
+        run: |
+          ruff check .
+          mapfile -t py_files < <(git ls-files '*.py')
+          mypy "${py_files[@]}"
+
+      - name: 📄 Run yamllint on all YAML files
+        run: |
+          mapfile -t yaml_files < <(git ls-files '*.yml' '*.yaml')
+          yamllint "${yaml_files[@]}"
+
+      - name: 🔎 Run ShellCheck on all shell scripts
+        run: |
+          mapfile -t sh_files < <(git ls-files '*.sh')
+          docker run --rm -v "$PWD":/workspace stden/code-quality \
+            shellcheck -S warning "${sh_files[@]}"
+
+      - name: 🐳 Run Hadolint on all Dockerfiles
+        run: |
+          mapfile -t dockerfiles < <(git ls-files '*Dockerfile*')
+          docker run --rm -v "$PWD":/workspace stden/code-quality \
+            hadolint "${dockerfiles[@]}"
+
+      - name: ✅ Run actionlint on all workflows
+        run: |
+          docker run --rm -v "$PWD":/workspace stden/code-quality \
+            actionlint .github/workflows/*.yml
+
+      - name: 📝 Run typos
+        run: |
+          docker run --rm -v "$PWD":/workspace stden/code-quality \
+            typos --config /workspace/.typos.toml
+
+      - name: 🔍 Lint presentation diagrams
+        run: bash ci/lint-presentation.sh docker-gems.typ
+
+  java-eks:
+    name: Verify java-eks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: 📥 Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+
+      - name: ☕ Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: 🧪 Run Maven verify in java-eks
+        working-directory: java-eks
+        run: ./mvnw -B verify

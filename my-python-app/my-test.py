@@ -5,7 +5,6 @@ import os
 import mysql.connector as db
 import requests
 
-
 REQUEST_TIMEOUT_SECONDS = 15
 
 

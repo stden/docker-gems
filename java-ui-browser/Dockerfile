@@ -58,6 +58,7 @@ RUN useradd \
     && mkdir -p /workspace "${GRADLE_USER_HOME}" \
     && chown -R tester:tester /workspace /home/tester
 
+# hadolint ignore=DL3066
 USER tester
 WORKDIR /workspace
 
