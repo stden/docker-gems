@@ -14,7 +14,7 @@ RUN apt-get update \
         curl \
         flex \
         git \
-        postgresql-server-dev-${PG_MAJOR} \
+        "postgresql-server-dev-${PG_MAJOR}" \
     && rm -rf /var/lib/apt/lists/*
 
 RUN git clone --depth 1 --branch "v${PGVECTOR_VERSION}" \
@@ -23,9 +23,10 @@ RUN git clone --depth 1 --branch "v${PGVECTOR_VERSION}" \
     && make -C /tmp/pgvector install DESTDIR=/opt/extensions \
     && rm -rf /tmp/pgvector
 
+WORKDIR /tmp
+
 # Use the published Apache release, not a release-candidate Git tag.
 RUN set -eux; \
-    cd /tmp; \
     archive="apache-age-${AGE_VERSION}-src.tar.gz"; \
     release_url="https://downloads.apache.org/age/PG${PG_MAJOR}/${AGE_VERSION}"; \
     curl -fSLO "${release_url}/${archive}"; \
@@ -45,8 +46,7 @@ FROM golang:1.27.5-trixie AS gosu
 ARG GOSU_VERSION=1.20
 
 RUN git clone --depth 1 --branch "${GOSU_VERSION}" https://github.com/tianon/gosu.git /src/gosu \
-    && cd /src/gosu \
-    && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/gosu .
+    && CGO_ENABLED=0 go -C /src/gosu build -trimpath -ldflags="-s -w" -o /out/gosu .
 
 FROM postgres:18
 

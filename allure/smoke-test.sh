@@ -199,7 +199,7 @@ echo 'Allure 3 single-file report: OK'
 # Step 5: generate an Allure 2 report two times. Copy the history of the first report
 # into a results directory before the second run.
 allure2 generate "${results[@]}" -o allure2-report --clean
-cp -r allure2-report/history allure-results/history
+cp -R allure2-report/history allure-results/history
 allure2 generate "${results[@]}" -o allure2-report --clean
 test -s allure2-report/index.html
 expect_counts allure2-report/widgets/summary.json statistic
