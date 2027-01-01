@@ -1,0 +1,17 @@
+extends: default
+
+ignore: |
+  .venv/
+  target/
+  node_modules/
+  build/
+  dist/
+
+rules:
+  document-start: disable
+  line-length: disable
+  indentation:
+    spaces: 2
+    indent-sequences: whatever
+  truthy:
+    check-keys: false
